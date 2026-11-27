@@ -15,12 +15,10 @@ const write = (p, value) => {
     typeof value === "string" ? value : JSON.stringify(value),
   );
 };
-const original = read("content/projects.json"),
-  photos = read("content/photography.json");
+const original = read("content/projects.json");
 for (const p of [
   "content/profile.json",
   "content/projects.json",
-  "content/photography.json",
   "messages/id.json",
   "messages/en.json",
 ])
@@ -33,7 +31,6 @@ for (const p of original) {
       readFileSync(`content/projects/${p.slug}/${l}.mdx`, "utf8"),
     );
 }
-for (const p of photos) write("public" + p.src, "fixture");
 const run = () => {
   try {
     return {
